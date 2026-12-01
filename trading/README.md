@@ -1,5 +1,7 @@
 # Experimento de bot de trading (modo seguro)
 
+> **Continuando em outro chat?** Comece por [`CONTINUAR-NO-PC.md`](CONTINUAR-NO-PC.md).
+
 Laboratório para testar estratégias de cripto **sem dinheiro real**.
 Usa o [freqtrade](https://github.com/freqtrade/freqtrade) (open source, desde 2017).
 
