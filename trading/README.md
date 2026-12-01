@@ -65,4 +65,5 @@ Dados Binance.US. A rodada anterior, com dados da Binance global, deu −18,4% e
 
 ## Leitura obrigatória
 
-[`docs/ANALISE-POSTS-E-REPOS.md`](docs/ANALISE-POSTS-E-REPOS.md): auditoria dos posts e repositórios, notas dos criadores e o caminho para o nível PRO.
+- [`docs/ANALISE-POSTS-E-REPOS.md`](docs/ANALISE-POSTS-E-REPOS.md): auditoria dos posts e repositórios, notas dos criadores e o caminho para o nível PRO.
+- [`docs/PESQUISA-GROKBOT-OPENBOT-TENDENCIAS.md`](docs/PESQUISA-GROKBOT-OPENBOT-TENDENCIAS.md): o que o Elon e a xAI disseram de fato, OpenBot, copy trading, tendências, segurança e Telegram.
