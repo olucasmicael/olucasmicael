@@ -1,5 +1,27 @@
 # Rodar o bot no seu PC (dry-run, dinheiro fictício)
 
+## ⚡ Jeito mais fácil (Windows), em 3 passos
+
+1. **Instale o Docker Desktop:** https://www.docker.com/products/docker-desktop/
+   - Aceite o que ele pedir (inclusive o "WSL 2") e reinicie o PC.
+   - Abra o Docker Desktop e espere aparecer **"Engine running"**.
+2. **Baixe o projeto:** [clique aqui para baixar o ZIP](https://github.com/olucasmicael/olucasmicael/archive/refs/heads/claude/elegant-wright-a06m9l.zip).
+   - Clique com o botão direito no arquivo → **Extrair tudo**.
+   - Abra a pasta extraída → `trading` → `rodar-no-pc`.
+3. **Dê dois cliques em `INSTALAR-WINDOWS.bat`** e siga a tela.
+   - Ele pede só o **token do @BotFather**. Ele mesmo abre o seu bot no Telegram, descobre o seu chat_id, cria as senhas e liga tudo.
+   - Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo**. O script é este que está na pasta, e você pode abrir o `instalar-windows.ps1` no Bloco de Notas para ler.
+
+No fim, chega no seu Telegram: **"Instalação concluída!"**
+
+Depois disso, use os atalhos da pasta: **`PARAR.bat`**, **`LIGAR.bat`** e **`RELATORIO-MEMECOIN.bat`**.
+
+**Mac ou Linux:** passos 1 e 2 iguais. No passo 3, abra o Terminal na pasta `rodar-no-pc` e rode `bash instalar.sh`.
+
+Os passos abaixo são o **caminho manual** (o mesmo que o instalador faz sozinho).
+
+---
+
 O que vai rodar: o freqtrade com a estratégia **Donchian 20/10** (candle diário) nas **10 moedas de maior volume**, com **1.000 USDT fictícios**.
 - Avisos e comandos pelo **Telegram**.
 - Painel web só no seu PC.
@@ -72,10 +94,7 @@ No Telegram:
 
 > ⚠️ O Telegram também aceita `/forceexit` e `/forcebuy`. **Não use.** O teste só vale se ninguém mexer nas regras.
 
-**Painel web:** http://127.0.0.1:8080, com o usuário e a senha do `.env`. Se a página vier vazia, instale o painel uma vez com:
-```bash
-docker compose run --rm freqtrade install-ui
-```
+**Painel web:** http://127.0.0.1:8080, com o usuário e a senha do `.env` (o instalador usa o usuário `painel`). Se a página vier vazia, me avise com um print.
 
 **Desligar:**
 ```bash
