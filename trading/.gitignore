@@ -1,0 +1,10 @@
+# Dados de mercado e resultados são regeráveis; não vão para o git.
+user_data/data/
+user_data/backtest_results/
+user_data/logs/
+user_data/*.sqlite*
+# Nunca versionar segredos.
+*.env
+.env*
+user_data/config.private.json
+__pycache__/

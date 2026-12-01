@@ -1,0 +1,52 @@
+{
+  "$comment": "MODO SIMULADO. dry_run=true e nenhuma chave. Não troque para false sem passar pelo CHECKLIST do README.",
+  "dry_run": true,
+  "dry_run_wallet": 100,
+  "stake_currency": "USDT",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.99,
+  "max_open_trades": 3,
+  "timeframe": "1h",
+  "trading_mode": "spot",
+  "fee": 0.001,
+  "cancel_open_orders_on_exit": true,
+  "unfilledtimeout": {
+    "entry": 10,
+    "exit": 10,
+    "unit": "minutes"
+  },
+  "entry_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exit_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exchange": {
+    "name": "binance",
+    "key": "",
+    "secret": "",
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT",
+      "SOL/USDT"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "api_server": {
+    "enabled": false
+  },
+  "bot_name": "experimento-seguro",
+  "initial_state": "running",
+  "internals": {
+    "process_throttle_secs": 5
+  }
+}
