@@ -9,3 +9,4 @@ user_data/*.sqlite*
 user_data/config.private.json
 __pycache__/
 rodar-no-pc/.env
+user_data/memecoin/

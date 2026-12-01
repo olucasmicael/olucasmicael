@@ -84,6 +84,25 @@ docker compose down
 
 **O PC precisa ficar ligado.** A estratégia decide uma vez por dia, depois do fechamento do candle às 21h de Brasília (00:00 UTC). Desative a suspensão automática do PC ou, mais adiante, use uma VPS.
 
+## Onde ver tudo no Telegram
+
+Tudo chega no **chat privado com o bot que você criou no @BotFather**: abra o Telegram e procure o nome que você deu a ele.
+- **Bot Donchian (freqtrade):** mensagem ao ligar, a cada compra e venda **fictícia** e quando você manda comandos (`/profit`, `/status`...).
+- **Scanner de memecoins:** uma mensagem `📝 [PAPEL]` a cada token que passa em **todos** os checks anti-golpe, com o link do DexScreener. **Não é compra**, é só observação.
+
+## Memecoins: scanner em papel
+
+Ele roda junto com o bot (serviço `memecoin-scanner` no `docker-compose.yml`). A cada 2 minutos:
+1. Pega os tokens novos da Solana que aparecem no DexScreener.
+2. Lê o relatório público do RugCheck e aplica os checks: mint e freeze desativados, liquidez travada ≥90%, top 10 carteiras ≤30%, insiders ≤10%, criador ≤5%, sem "perigo" e liquidez ≥ US$ 10 mil.
+3. Anota o preço de **todos**, aprovados e reprovados, e volta depois de 15 min, 1 h, 6 h e 24 h.
+
+Ver o resultado (uma vez por semana):
+```bash
+docker compose run --rm memecoin-scanner python memecoin/relatorio.py
+```
+O relatório (também salvo em `user_data/memecoin/RELATORIO.md`) responde a duas perguntas: **os aprovados se saem melhor que os reprovados?** E **sobra lucro depois de ~3% de custo?** Só com **centenas de tokens** e várias semanas dá para concluir alguma coisa.
+
 ## Passo 7: atualizar a lista de moedas (todo 1º de janeiro)
 
 É a mesma regra do teste sem viés: as 10 de maior volume nos 30 dias anteriores.

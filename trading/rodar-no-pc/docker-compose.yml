@@ -17,3 +17,15 @@ services:
       --logfile /freqtrade/user_data/logs/freqtrade.log
       --config /freqtrade/user_data/config.donchian.json
       --strategy ClassicaDonchian
+
+  # Scanner de memecoins EM PAPEL (não compra nada; só observa e registra).
+  memecoin-scanner:
+    image: python:3.12-slim
+    restart: unless-stopped
+    container_name: memecoin-papel
+    working_dir: /app
+    volumes:
+      - "../memecoin:/app/memecoin:ro"
+      - "../user_data:/app/user_data"
+    env_file: .env
+    command: ["python", "-u", "memecoin/scanner.py", "--intervalo", "120"]
