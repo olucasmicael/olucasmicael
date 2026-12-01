@@ -73,7 +73,7 @@ Critérios, com o mesmo peso:
 
 | Nota | Criador | Justificativa |
 |---|---|---|
-| **7** | @rektfencer | O melhor do lote. O prompt é só de **pesquisa**, diz explicitamente "Never execute trades", exige fonte e horário e manda marcar como UNKNOWN o que não conseguir verificar. Perde pontos pelo título caça-clique e por empurrar Grok Bot e Telegram |
+| **7 → 3** | @rektfencer | **Revisado em 01/12:** o *conteúdo* do post é bom (prompt só de pesquisa, "Never execute trades", UNKNOWN), mas o autor foi acusado publicamente pelo ZachXBT (out/2024) de operar 10+ contas e lançar memecoins-golpe. Usar a ideia, não seguir a pessoa. Ver `AUDITORIA-E-MELHORIAS.md` |
 | **7** | @0penBot | Conta oficial de projeto real (CopilotKit, MIT, 14k★). Promete o que o produto faz. **Para trading a relevância é zero**: não é bot de trading |
 | **6** | @sopersone | Mostra o bot perdedor, manda fazer paper trade antes e cita um livro real e gratuito (*151 Trading Strategies*, Kakushadze & Serur, 2018). Perde pontos por vender "+133% / 75% de acerto" sem comparar com só comprar e segurar, pelo link de promoção (celebex) e porque o repositório dele é só uma cópia renomeada |
 | **5** | @ludoonchart | A lista de repositórios é boa e o artigo citado ensina boas práticas: travar o período de teste e usar um "risk gate". Perde pelo tom "f*cking dangerous / money printer" |
@@ -97,6 +97,8 @@ O que separa esses posts do conteúdo profissional é que **o profissional publi
 - **Stefan Jansen** (*Machine Learning for Algorithmic Trading*): o repositório 22k★ acima é o código do livro.
 
 Nesse padrão, nenhum dos 13 criadores passaria de 7. A nota máxima vai para quem trata a IA como **analista cético** e não como impressora de dinheiro.
+
+> **Correção de método (01/12):** a primeira versão dava nota só ao post, sem checar o histórico do autor. Isso foi corrigido. Veja [`AUDITORIA-E-MELHORIAS.md`](AUDITORIA-E-MELHORIAS.md).
 
 ---
 
