@@ -46,6 +46,10 @@ Dados Binance.US. A rodada anterior, com dados da Binance global, deu −18,4% e
 
 **Conclusão: reprovada.** Ela acerta 2 de cada 3 operações e mesmo assim perde, porque os ganhos são pequenos (~+0,3%) e os stops são grandes (−5%). Profit factor abaixo de 1 = perde mais do que ganha.
 
+## Estratégias clássicas (2º teste)
+
+Veja [`docs/RESULTADOS-ESTRATEGIAS.md`](docs/RESULTADOS-ESTRATEGIAS.md). Nenhuma passou nos dois períodos. A tendência (SMA200) ganhou muito em 2022–2024 e perdeu em 2025–2026. A RSI2 fez o contrário. Rode de novo com `python scripts/comparar_estrategias.py`.
+
 ## Diferenças entre dry-run e real (o que a simulação não pega)
 
 - No real, a ordem pode ser preenchida a preço pior (slippage), principalmente com pouca liquidez.
