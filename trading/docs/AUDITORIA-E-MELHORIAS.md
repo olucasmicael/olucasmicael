@@ -61,11 +61,11 @@ Detalhes em [`ESTUDO-LEAD-LAG-coinbase.md`](ESTUDO-LEAD-LAG-coinbase.md) e [`EST
 | 2 | "Pior queda" do freqtrade só conta trades fechados (subestimava o risco) | ✅ Simulador próprio com queda dia a dia |
 | 3 | **RSI(2) frágil:** +17% com dados Binance, −1% com Binance.US e −8,8% no freqtrade (2022–2024, com SOL) | ✅ Achado. Com BTC+ETH a combinada é estável (+85% contra +79%) |
 | 4 | Simulador validado só na SMA200 | ✅ Agora comparado também RSI(2) e Donchian |
-| 5 | **Viés de sobrevivência:** escolher BTC, ETH e SOL é saber hoje quem venceu | ⚠️ Aberto. Melhoria: testar num grupo maior (top 20 de cada ano) |
-| 6 | **Testes múltiplos:** já testamos ~6 estratégias, e uma pode parecer boa por sorte | ⚠️ Mitigado com regras definidas antes dos testes. Melhoria: aplicar o *Deflated Sharpe Ratio* (López de Prado) |
-| 7 | Taxa fixa de 0,1% e **nenhum slippage** | ⚠️ Aberto. Melhoria: rodar com 0,2% e 0,3% de custo para ver se aguenta |
-| 8 | A combinada simulada rebalanceia todo mês, e dois bots no freqtrade não fazem isso sozinhos | ⚠️ Aberto. Precisa de script de rebalanceamento ou de aceitar a diferença |
-| 9 | **Impostos no Brasil** não considerados | ⚠️ Aberto. As regras de cripto mudaram recentemente e precisam ser **verificadas com contador ou na Receita** |
+| 5 | **Viés de sobrevivência:** escolher BTC, ETH e SOL é saber hoje quem venceu | ✅ Resolvido: universo com top 10 por volume a cada ano, entre 47 moedas, incluindo as que quebraram (LUNA, FTT...). Ver `RESULTADOS-SEM-VIES.md` |
+| 6 | **Testes múltiplos:** já testamos ~6 estratégias, e uma pode parecer boa por sorte | ✅ Resolvido: Deflated Sharpe com 20 tentativas. Ver `TESTE-CONTRA-SORTE.md` |
+| 7 | Taxa fixa de 0,1% e **nenhum slippage** | ✅ Resolvido: testado com 0,2% e 0,3%. Tendência e Donchian aguentam; RSI(2) vai a ~0% |
+| 8 | A combinada simulada rebalanceia todo mês, e dois bots no freqtrade não fazem isso sozinhos | ✅ Resolvido: sem rebalancear dá resultado parecido (+388% contra +336%, queda de −46% contra −40%). Dois bots independentes servem |
+| 9 | **Impostos no Brasil** não considerados | ✅ Pesquisado (seção 7). **Confirmar com contador** |
 | 10 | Dados de nov/2026 ainda não publicados no data.binance.vision | Info |
 | 11 | HYPE com pouco histórico (Coinbase desde fev/2026, Binance desde set/2026) | Info: conclusões sobre HYPE são fracas |
 
@@ -76,3 +76,34 @@ Detalhes em [`ESTUDO-LEAD-LAG-coinbase.md`](ESTUDO-LEAD-LAG-coinbase.md) e [`EST
 3. **Deflated Sharpe** / probabilidade de overfitting.
 4. Implementar a combinada no freqtrade (2 bots e rebalanceamento) e preparar o pacote de dry-run no PC.
 5. Memecoin: só scanner em papel e só depois disso tudo. Para analisar carteiras como a do Orangie a fundo, precisaríamos de uma API de dados da Solana (ex.: Solana Tracker), que tem chave e custo.
+
+## 7. Resultado das pendências (01/12/2026, rodada 2)
+
+**Custos (BTC+ETH, 2018–2026), resultado total por taxa por operação:**
+
+| Taxa | Combinada | Tendência SMA200 | RSI(2) | Comprar e segurar |
+|---|---|---|---|---|
+| 0,1% | +336% | +729% | +48% | +336% |
+| 0,2% | +295% | +681% | +29% | +336% |
+| 0,3% | +258% | +636% | +12% | +335% |
+
+**Sem viés de sobrevivência** (top 10 por volume a cada ano, 2019–2026, ver `RESULTADOS-SEM-VIES.md`):
+- A tendência SMA200 protege **bem menos com altcoins**: cruza a média várias vezes e cada vai-e-vem custa caro. A pior queda chegou a −75%.
+- **Donchian foi o mais robusto:** +1464%, pior queda de −48%, positivo em 6 de 8 anos, −22% em 2022 contra −77% do mercado.
+- A combinada caiu para +207%, com queda de −53%.
+
+**Contra sorte (Deflated Sharpe, 20 tentativas, ver `TESTE-CONTRA-SORTE.md`):**
+- Ninguém atingiu "evidência forte" (DSR > 0,95).
+- Donchian: 0,88 nos dois universos. É o melhor candidato, mas ainda **inconclusivo**.
+- RSI(2): **provável sorte** (0,36 e 0,16). **Descartada.**
+- A combinada depende da RSI(2): **rebaixada**.
+
+**Decisão:** o candidato passa a ser o **Donchian 20/10** (com a SMA200 como alternativa de tendência).
+- ⚠️ Ele foi escolhido **depois** de ver os números. A única forma honesta de confirmar é um **teste para a frente**: dry-run com preço ao vivo, por várias semanas, sem mexer em nada.
+
+**Impostos (pesquisa, NÃO é orientação; confirme com contador):**
+- Segundo guias do setor ([Brasil Bitcoin](https://brasilbitcoin.com.br/blog/imposto-venda-criptomoeda/), [Koinly](https://koinly.io/guides/imposto-sobre-criptomoedas-brasil/)), a **MP 1.303/2025 caiu** e a isenção continua.
+- **Exchange nacional:** vendas de até **R$ 35 mil no mês** ficam isentas. Acima disso, de 15% a 22,5% sobre o lucro do mês, com DARF código 4600.
+- **Exchange no exterior:** 15% ao ano, sem isenção. É preciso confirmar como a corretora usada é classificada.
+- Nova declaração **DeCripto** para pessoas físicas a partir de jul/2026, segundo a [Exame](https://exame.com/invest/minhas-financas/nova-declaracao-de-cripto-nao-muda-tributacao-mas-aumenta-risco-de-multas/), com multa por omissão.
+- **Bot faz muitas operações:** cada venda conta. Guardar o histórico de operações do freqtrade é obrigatório.
