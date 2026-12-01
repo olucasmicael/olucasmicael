@@ -17,13 +17,16 @@ Usa o [freqtrade](https://github.com/freqtrade/freqtrade) (open source, desde 20
 ```bash
 python3 -m venv .venv && .venv/bin/pip install freqtrade
 cd trading
-../.venv/bin/python scripts/baixar_dados_binance.py --pares BTC/USDT ETH/USDT SOL/USDT --timeframe 1h --inicio 2022-01 --fim 2026-10
-mkdir -p user_data/data/kraken && cp user_data/data/binance/*.feather user_data/data/kraken/
-../.venv/bin/freqtrade backtesting -c user_data/config.kraken-backtest.json --userdir user_data -s TendenciaPullback --timerange 20220101-20241231
+# Na nuvem do laboratório (servidor nos EUA): dados e regras da Binance.US
+../.venv/bin/freqtrade download-data -c user_data/config.lab.json --userdir user_data --timeframes 1h 4h 1d --timerange 20220101- --data-format-ohlcv feather
+../.venv/bin/python scripts/conferir_dados.py   # confere com Coinbase e CoinGecko
+../.venv/bin/freqtrade backtesting -c user_data/config.lab.json --userdir user_data -s TendenciaPullback --timerange 20220101-20241231
 ```
 
-- `config.json`: configuração para a Binance. Use do Brasil.
-- `config.kraken-backtest.json`: mesma coisa, mas carrega as regras de mercado da Kraken. Existe porque a API da Binance bloqueia servidores nos EUA, onde roda o ambiente na nuvem. Os preços continuam sendo da Binance e a taxa fica fixada em 0,1%.
+- `config.lab.json`: **laboratório na nuvem**. Usa a Binance.US, porque a Binance global bloqueia servidores nos EUA.
+- `config.json`: a mesma configuração apontando para a **Binance global**, para rodar do Brasil (a Binance.US só aceita residentes dos EUA).
+- `scripts/baixar_dados_binance.py`: alternativa que baixa o histórico da Binance global em data.binance.vision.
+- Atrás de proxy (como na nuvem): `export SSL_CERT_FILE=<ca-bundle>`. O `aiohttp_trust_env` já está ligado na configuração.
 
 ## Método de validação
 
@@ -34,10 +37,12 @@ mkdir -p user_data/data/kraken && cp user_data/data/binance/*.feather user_data/
 
 ## Resultados — `TendenciaPullback` (1h, BTC/ETH/SOL, carteira fictícia de 100 USDT)
 
+Dados Binance.US. A rodada anterior, com dados da Binance global, deu −18,4% e −2,6%, praticamente igual.
+
 | Período | Resultado | Acerto | Pior queda | Profit factor | Mercado no período |
 |---|---|---|---|---|---|
-| 2022–2024 (treino) | **−18,4%** | 67% | −21,5% | 0,54 | +55% |
-| 2025–out/2026 (teste) | **−2,6%** | 67% | −9,2% | 0,84 | −34% |
+| 2022–2024 (treino) | **−19,1%** | ~67% | −21,3% | 0,55 | +55% |
+| 2025–nov/2026 (teste) | **−6,0%** | ~67% | −8,5% | 0,71 | −50% |
 
 **Conclusão: reprovada.** Ela acerta 2 de cada 3 operações e mesmo assim perde, porque os ganhos são pequenos (~+0,3%) e os stops são grandes (−5%). Profit factor abaixo de 1 = perde mais do que ganha.
 
@@ -57,3 +62,7 @@ mkdir -p user_data/data/kraken && cp user_data/data/binance/*.feather user_data/
 - [ ] Chave guardada como segredo do ambiente ou servidor, nunca no git e nunca no chat
 - [ ] Valor inicial que pode ser perdido inteiro sem afetar contas do mês
 - [ ] Stop global: se cair X%, o bot desliga sozinho
+
+## Leitura obrigatória
+
+[`docs/ANALISE-POSTS-E-REPOS.md`](docs/ANALISE-POSTS-E-REPOS.md): auditoria dos posts e repositórios, notas dos criadores e o caminho para o nível PRO.
