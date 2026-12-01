@@ -34,16 +34,17 @@
       "ETH/USDT",
       "SOL/USDT"
     ],
-    "pair_blacklist": []
+    "pair_blacklist": [],
+    "ccxt_config": {},
+    "ccxt_async_config": {
+      "aiohttp_trust_env": true
+    }
   },
   "pairlists": [
     {
       "method": "StaticPairList"
     }
   ],
-  "api_server": {
-    "enabled": false
-  },
   "bot_name": "experimento-seguro",
   "initial_state": "running",
   "internals": {
