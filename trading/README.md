@@ -28,6 +28,10 @@ cd trading
 - `scripts/baixar_dados_binance.py`: alternativa que baixa o histórico da Binance global em data.binance.vision.
 - Atrás de proxy (como na nuvem): `export SSL_CERT_FILE=<ca-bundle>`. O `aiohttp_trust_env` já está ligado na configuração.
 
+## Rodar no seu PC (dry-run com Telegram)
+
+Passo a passo em [`rodar-no-pc/README.md`](rodar-no-pc/README.md). Estratégia atual: **Donchian 20/10** nas 10 moedas de maior volume. Lista de observação de blue chips: `python scripts/watchlist_bluechips.py` (gera `docs/WATCHLIST-BLUECHIPS.md`).
+
 ## Método de validação
 
 1. **Treino:** 2022–2024. A estratégia pode ser ajustada olhando esse período.

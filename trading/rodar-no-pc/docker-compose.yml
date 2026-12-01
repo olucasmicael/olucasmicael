@@ -1,0 +1,19 @@
+# Bot Donchian em DRY-RUN (dinheiro fictício) no seu PC.
+# Uso: veja README.md nesta pasta.
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    restart: unless-stopped
+    container_name: donchian-dryrun
+    volumes:
+      - "../user_data:/freqtrade/user_data"
+      - "../scripts:/freqtrade/scripts:ro"
+    env_file: .env
+    # Painel web (FreqUI) só no SEU computador: http://127.0.0.1:8080
+    ports:
+      - "127.0.0.1:8080:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade.log
+      --config /freqtrade/user_data/config.donchian.json
+      --strategy ClassicaDonchian
